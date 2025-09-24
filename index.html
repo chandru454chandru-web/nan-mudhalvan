@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Google Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(135deg, #000000, #330000);
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      background: rgba(255, 0, 0, 0.2);
+      box-shadow: 0 4px 10px rgba(255,0,0,0.5);
+    }
+
+    nav a {
+      margin: 0 20px;
+      text-decoration: none;
+      color: #ff4c4c;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .dashboard {
+      margin-top: 40px;
+      text-align: center;
+      background: rgba(255, 0, 0, 0.08);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+      width: 90%;
+      max-width: 700px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ff4c4c;
+      text-shadow: 0 0 10px #ff1a1a;
+    }
+
+    .datetime {
+      margin: 15px 0;
+      font-size: 1.1rem;
+      color: #ffd369;
+    }
+
+    .info {
+      margin-top: 20px;
+      text-align: left;
+      line-height: 1.8;
+    }
+
+    .info strong {
+      color: #ff4c4c;
+    }
+
+    /* Section content styling */
+    .section {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    /* Skills Box Styling */
+    .skills {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .skill-box {
+      background: rgba(255, 76, 76, 0.15);
+      border: 1px solid #ff4c4c;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #ffd369;
+      box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .skill-box:hover {
+      transform: scale(1.1);
+      background: rgba(255, 76, 76, 0.25);
+    }
+  </style></head>
+<body>  <header>
+    <nav>
+      <a onclick="showSection('home')">Home</a>
+      <a onclick="showSection('resume')">Resume</a>
+      <a onclick="showSection('skills')">Skills</a>
+      <a onclick="showSection('certificate')">Certificate</a>
+      <a onclick="showSection('contact')">Contact</a>
+    </nav>
+  </header>  <div class="dashboard">
+    <h1>Welcome, Student!</h1>
+    <div class="datetime" id="datetime"></div><!-- Sections -->
+<div id="home" class="section active">
+  <div class="info">
+    <p><strong>Name:</strong> John </p>
+    <p><strong>College:</strong> XYZ College of Engineering</p>
+    <p><strong>University:</strong> ABC University</p>
+    <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+  </div>
+</div>
+
+<div id="resume" class="section">
+  <h2>Resume</h2>
+  <p>Includes projects and academic details...</p>
+</div>
+
+<div id="skills" class="section">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill-box">Python</div>
+    <div class="skill-box">Java</div>
+    <div class="skill-box">HTML</div>
+    <div class="skill-box">CSS</div>
+    <div class="skill-box">AI</div>
+  </div>
+</div>
+
+<div id="certificate" class="section">
+  <h2>Certificates</h2>
+  <p>Java, HTML, Python</p>
+</div>
+
+<div id="contact" class="section">
+  <h2>Contact</h2>
+  <p>Email: john.doe@email.com</p>
+  <p>Phone: +91 98765 43210</p>
+</div>
+
+  </div>  <script>
+    function updateDateTime() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateStr = now.toLocaleDateString(undefined, options);
+      const timeStr = now.toLocaleTimeString();
+      document.getElementById('datetime').textContent = `Date: ${dateStr} | Time: ${timeStr}`;
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    // Tab switcher
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script></body>
+</html>
